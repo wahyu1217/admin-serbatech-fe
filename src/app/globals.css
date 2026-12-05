@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: toggled lewat `.dark` di <html>, diatur oleh
+   ThemeToggle + skrip inline pre-paint di root layout. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f9fafb;
+  --surface: #ffffff;
+  --foreground: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #2563eb;
+}
+
+.dark {
+  --background: #0b0f19;
+  --surface: #131826;
+  --foreground: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #232a3b;
+  --primary: #3b82f6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Widget Altcha (lihat AltchaWidget) — package-nya tidak punya prop tema,
+   hanya custom property ini, jadi disesuaikan di sini agar sewarna aplikasi.
+   !important diperlukan karena Altcha menyuntik <style>:root default-nya
+   sendiri saat runtime, setelah stylesheet ini sudah di-parse. */
+:root {
+  --altcha-color-base: var(--surface) !important;
+  --altcha-color-base-content: var(--foreground) !important;
+  --altcha-color-primary: var(--primary) !important;
+  --altcha-color-primary-content: #ffffff !important;
+  --altcha-color-neutral: var(--background) !important;
+  --altcha-color-neutral-content: var(--muted) !important;
+  --altcha-color-error: #dc2626 !important;
+  --altcha-color-error-content: #ffffff !important;
+  --altcha-color-success: #16a34a !important;
+  --altcha-color-success-content: #ffffff !important;
+  --altcha-border-color: var(--border) !important;
+  --altcha-border-width: 1px !important;
+  --altcha-border-radius: 0.75rem !important;
+}
+
+.dark {
+  --altcha-color-error: #f87171 !important;
+  --altcha-color-error-content: #111827 !important;
+  --altcha-color-success: #4ade80 !important;
+  --altcha-color-success-content: #111827 !important;
+}
