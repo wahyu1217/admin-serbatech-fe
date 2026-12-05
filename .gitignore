@@ -5,3 +5,6 @@ dist
 .env.local
 .env
 AGENTS.md
+
+# Catatan internal lokal, jangan ikut di-commit
+docs/COMMIT_CONVENTION.md
